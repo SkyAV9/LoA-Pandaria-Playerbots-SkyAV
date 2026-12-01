@@ -123,7 +123,7 @@ public:
                 creature->AI()->AttackStart(player);
                 InstanceScript* instance = creature->GetInstanceScript();
                 if (instance)
-                    instance->SetData64(DATA_EVENSTARTER, player->GetGUID());
+                    instance->SetGuidData(DATA_EVENSTARTER, player->GetGUID());
                 break;
         }
         return true;
@@ -193,7 +193,7 @@ public:
                 me->GetMotionMaster()->MoveTargetedHome();
             me->SetLootRecipient(NULL);
             if (instance)
-                instance->SetData64(DATA_EVENSTARTER, 0);
+                instance->SetGuidData(DATA_EVENSTARTER, ObjectGuid::Empty);
         }
 
         void JustDied(Unit* /*killer*/) override
