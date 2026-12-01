@@ -3436,4 +3436,9 @@ INSERT INTO `waypoint_data` (`id`, `point`, `position_x`, `position_y`, `positio
 INSERT INTO `waypoint_data` (`id`, `point`, `position_x`, `position_y`, `position_z`, `orientation`, `delay`, `move_flag`, `action`, `action_chance`, `wpguid`, `entry`) VALUES (165138,4,-12091.1,-3841.52,0.90282,0,0,0,0,100,0,NULL);
 INSERT INTO `waypoint_data` (`id`, `point`, `position_x`, `position_y`, `position_z`, `orientation`, `delay`, `move_flag`, `action`, `action_chance`, `wpguid`, `entry`) VALUES (165138,5,-12091.1,-3841.52,0.90282,0,0,0,0,100,0,NULL);
 
+-- Undo D22: restores the rows as they were at build 171e74a7. Safe to run more than once.
+UPDATE `creature_template` SET `AIName` = '', `ScriptName` = 'npc_deathly_usher' WHERE `entry` = 8816;
+DELETE FROM `conditions` WHERE `SourceTypeOrReferenceId` = 15 AND `SourceGroup` = 1541 AND `SourceEntry` = 0 AND `ElseGroup` IN (1, 2);
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 8816 AND `source_type` = 0;
+
 SELECT 'RESULT: custom fixes reverted - run Check Custom Fixes.bat to confirm' AS ``;
