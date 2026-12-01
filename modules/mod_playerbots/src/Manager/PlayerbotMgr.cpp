@@ -105,7 +105,11 @@ void PlayerbotHolder::AddPlayerBot(ObjectGuid playerGuid, uint32 masterAccountId
     {
         WorldSession* masterSession = sWorld->FindSession(masterAccountId);
         Player* masterPlayer = masterSession ? masterSession->GetPlayer() : nullptr;
-        ObjectGuid::LowType const guildId = sCharacterCache->GetCharacterGuildIdByGuid(playerGuid);
+        // CharacterCache::UpdateCharacterGuildId() is never called on this core, so the cached guild id is always 0;
+        // fall back to the guild_member table so same-guild alts from another account can be added.
+        ObjectGuid::LowType guildId = sCharacterCache->GetCharacterGuildIdByGuid(playerGuid);
+        if (!guildId)
+            guildId = Player::GetGuildIdFromDB(playerGuid);
         if (!masterPlayer || !guildId || guildId != masterPlayer->GetGuildId())
         {
             std::string botName;
