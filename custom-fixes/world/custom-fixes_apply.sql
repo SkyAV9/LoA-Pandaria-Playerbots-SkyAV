@@ -100,4 +100,22 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 (8816, 0, 0, 1, 62, 0, 100, 0, 1541, 0, 0, 0, 0, 72, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 'Deathly Usher - On Gossip Option 0 Selected - Close Gossip'),
 (8816, 0, 1, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 11, 12885, 2, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 'Deathly Usher - Linked - Cast Teleport to Razelikh on Invoker');
 
+-- D23 Hellfire Peninsula, Disrupt Their Reinforcements (10208 Horde / 10144 Alliance): the four Legion portals sit on the slope as AzerothCore has them,
+--     tilted with the ground, instead of level and half floating / half sunk. Positions and rotations from AzerothCore.
+UPDATE `gameobject` SET `position_x` = 147.005,  `position_y` = 1718.12, `position_z` = 35.8016, `orientation` = 3.14159, `rotation0` = 0.06086,  `rotation1` = -0.078313, `rotation2` = 0.995058, `rotation3` = 0.00479  WHERE `guid` = 39493 AND `id` = 184289;
+UPDATE `gameobject` SET `position_x` = -84.7899, `position_y` = 1881.73, `position_z` = 72.1902, `orientation` = 2.54818, `rotation0` = 0.101759, `rotation1` = 0.005215,  `rotation2` = 0.9523,   `rotation3` = 0.28765  WHERE `guid` = 39494 AND `id` = 184290;
+UPDATE `gameobject` SET `position_x` = -418.401, `position_y` = 1848.88, `position_z` = 78.5888, `orientation` = 1.53589, `rotation0` = 0.077892, `rotation1` = -0.124166, `rotation2` = 0.683997, `rotation3` = 0.714607 WHERE `guid` = 20804 AND `id` = 184414;
+UPDATE `gameobject` SET `position_x` = -548.939, `position_y` = 1783.98, `position_z` = 56.2879, `orientation` = 2.6529,  `rotation0` = 0.106593, `rotation1` = -0.075655, `rotation2` = 0.96054,  `rotation3` = 0.245516 WHERE `guid` = 20805 AND `id` = 184415;
+
+-- D24 Wing Commander Brack (19401, Reaver's Fall): "Lend me a Windrider. I'm going to Spinebreaker Post!" shows for Spinebreaker Post (10242), which is
+--     complete as soon as it's accepted (condition 'quest complete' instead of 'quest taken'), and the missing "Send me to the Abyssal Shelf!" option
+--     for Return to the Abyssal Shelf (10347) is added; his SmartAI already flies both. As AzerothCore has it.
+UPDATE `conditions` SET `ConditionTypeOrReference` = 28 WHERE `SourceTypeOrReferenceId` = 15 AND `SourceGroup` = 7967 AND `SourceEntry` = 4 AND `ConditionTypeOrReference` = 9 AND `ConditionValue1` = 10242;
+DELETE FROM `gossip_menu_option` WHERE `MenuID` = 7967 AND `OptionID` = 1;
+INSERT INTO `gossip_menu_option` (`MenuID`, `OptionID`, `OptionIcon`, `OptionText`, `OptionBroadcastTextID`, `OptionType`, `OptionNpcflag`, `ActionMenuID`, `ActionPoiID`, `BoxCoded`, `BoxMoney`, `BoxText`, `BoxBroadcastTextID`, `VerifiedBuild`) VALUES
+(7967, 1, 0, 'Send me to the Abyssal Shelf!', 16615, 1, 1, 0, 0, 0, 0, NULL, 0, 0);
+DELETE FROM `conditions` WHERE `SourceTypeOrReferenceId` = 15 AND `SourceGroup` = 7967 AND `SourceEntry` = 1;
+INSERT INTO `conditions` (`SourceTypeOrReferenceId`, `SourceGroup`, `SourceEntry`, `SourceId`, `ElseGroup`, `ConditionTypeOrReference`, `ConditionTarget`, `ConditionValue1`, `ConditionValue2`, `ConditionValue3`, `NegativeCondition`, `ErrorType`, `ErrorTextId`, `ScriptName`, `Comment`) VALUES
+(15, 7967, 1, 0, 0, 9, 0, 10347, 0, 0, 0, 0, 0, '', 'Wing Commander Brack - Show option 1 if quest 10347 Return to the Abyssal Shelf is taken');
+
 SELECT 'RESULT: custom fixes applied - run Check Custom Fixes.bat to confirm' AS ``;
