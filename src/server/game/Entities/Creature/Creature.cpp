@@ -1853,13 +1853,6 @@ float Creature::GetAttackDistance(Unit const* player) const
 
 void Creature::setDeathState(DeathState s)
 {
-    // Set the corpse timer before the base call: Unit::setDeathState removes the auras, and removing a
-    // stealth/invisibility detection aura (e.g. 8279, Hunter's Mark) re-checks visibility at once. With the old
-    // timer IsInvisibleDueToDespawn() already counted the fresh corpse as gone, so the clients got an out-of-range
-    // for it and kept a stale copy at 1 HP that could not be looted.
-    if (s == JUST_DIED)
-        m_corpseRemoveTime = time(NULL) + m_corpseDelay;
-
     Unit::setDeathState(s);
 
     if (s == JUST_DIED)
