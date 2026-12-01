@@ -181,6 +181,11 @@ void AuctionHouseMgr::SendAuctionWonMail(AuctionEntry* auction, CharacterDatabas
 
 void AuctionHouseMgr::SendAuctionSalePendingMail(AuctionEntry* auction, CharacterDatabaseTransaction& trans)
 {
+    // The "Sale Pending" note only bridges the wait for the money mail (MailDeliveryDelay). With no delay the
+    // money arrives at once, so the note is just a duplicate: skip it.
+    if (!sWorld->getIntConfig(CONFIG_MAIL_DELIVERY_DELAY))
+        return;
+
     Player* owner = ObjectAccessor::FindConnectedPlayer(auction->owner);
     uint32 owner_accId = sObjectMgr->GetPlayerAccountIdByGUID(auction->owner);
     // owner exist (online or offline)
