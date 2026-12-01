@@ -1,0 +1,5 @@
+-- Undo D23: restores the rows as they were at build 171e74a7. Safe to run more than once.
+UPDATE `gameobject` SET `position_x` = 149.732,  `position_y` = 1714.64, `position_z` = 36.5389, `orientation` = 5.93681,  `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.172322, `rotation3` = -0.985041 WHERE `guid` = 39493 AND `id` = 184289;
+UPDATE `gameobject` SET `position_x` = -85.4659, `position_y` = 1879.03, `position_z` = 74.098,  `orientation` = 3.37563,  `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.993161, `rotation3` = -0.116751 WHERE `guid` = 39494 AND `id` = 184290;
+UPDATE `gameobject` SET `position_x` = -419.098, `position_y` = 1847.89, `position_z` = 80.2825, `orientation` = 2.55332,  `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.957053, `rotation3` = 0.289913  WHERE `guid` = 20804 AND `id` = 184414;
+UPDATE `gameobject` SET `position_x` = -550.771, `position_y` = 1781.14, `position_z` = 57.3824, `orientation` = 0.318851, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.158751, `rotation3` = 0.987319  WHERE `guid` = 20805 AND `id` = 184415;

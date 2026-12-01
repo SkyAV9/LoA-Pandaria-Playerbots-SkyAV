@@ -1,0 +1,6 @@
+-- D23 Hellfire Peninsula, Disrupt Their Reinforcements (10208 Horde / 10144 Alliance): the four Legion portals sit on the slope as AzerothCore has them,
+--     tilted with the ground, instead of level and half floating / half sunk. Positions and rotations from AzerothCore.
+UPDATE `gameobject` SET `position_x` = 147.005,  `position_y` = 1718.12, `position_z` = 35.8016, `orientation` = 3.14159, `rotation0` = 0.06086,  `rotation1` = -0.078313, `rotation2` = 0.995058, `rotation3` = 0.00479  WHERE `guid` = 39493 AND `id` = 184289;
+UPDATE `gameobject` SET `position_x` = -84.7899, `position_y` = 1881.73, `position_z` = 72.1902, `orientation` = 2.54818, `rotation0` = 0.101759, `rotation1` = 0.005215,  `rotation2` = 0.9523,   `rotation3` = 0.28765  WHERE `guid` = 39494 AND `id` = 184290;
+UPDATE `gameobject` SET `position_x` = -418.401, `position_y` = 1848.88, `position_z` = 78.5888, `orientation` = 1.53589, `rotation0` = 0.077892, `rotation1` = -0.124166, `rotation2` = 0.683997, `rotation3` = 0.714607 WHERE `guid` = 20804 AND `id` = 184414;
+UPDATE `gameobject` SET `position_x` = -548.939, `position_y` = 1783.98, `position_z` = 56.2879, `orientation` = 2.6529,  `rotation0` = 0.106593, `rotation1` = -0.075655, `rotation2` = 0.96054,  `rotation3` = 0.245516 WHERE `guid` = 20805 AND `id` = 184415;
