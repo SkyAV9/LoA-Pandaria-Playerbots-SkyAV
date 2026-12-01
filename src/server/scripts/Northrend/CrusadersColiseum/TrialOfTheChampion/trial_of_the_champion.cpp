@@ -451,7 +451,7 @@ class npc_announcer_toc5 : public CreatureScript
                 {
                     if (instance)
                     {
-                        instance->SetGuidData(DATA_GRAND_CHAMPION_1 - 1 + summonTimes, boss->GetGUID());
+                        instance->SetData64(DATA_GRAND_CHAMPION_1 - 1 + summonTimes, boss->GetGUID());
                         instance->SetData(DATA_GRAND_CHAMPION_ENTRY, boss->GetEntry());
                     }
 
