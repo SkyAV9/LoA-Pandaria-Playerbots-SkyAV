@@ -2,7 +2,7 @@
 setlocal
 set "MYSQLBIN=C:\Program Files\MySQL\MySQL Server 8.0\bin"
 set "SQL=%~dp0custom-fixes_revert.sql"
-echo Undoing custom fixes D4, D6-D14, D16-D22 (restoring the original rows)...
+echo Undoing custom fixes D4, D6, D7, D9, D16-D22 (restoring the original rows)...
 echo (The database must be running; stop the world server first.)
 echo.
 "%MYSQLBIN%\mysql.exe" --login-path=mopbackup -t world < "%SQL%"
