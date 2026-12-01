@@ -1,0 +1,20 @@
+-- Undo D13: restores the rows as they were at build 171e74a7. Safe to run more than once.
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 3840 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 4520 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 4530 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 4531 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 4532 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 8895 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 8896 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 8900 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 8904 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 8913 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 9500 AND `GroupID` = 3 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 9503 AND `GroupID` = 5 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 14 WHERE `CreatureID` = 18831 AND `GroupID` = 3 AND `ID` = 1 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 14 WHERE `CreatureID` = 23420 AND `GroupID` = 3 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 14 WHERE `CreatureID` = 32914 AND `GroupID` = 1 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 14 WHERE `CreatureID` = 34780 AND `GroupID` = 11 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 46250 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 46252 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
+UPDATE `creature_text` SET `Type` = 12 WHERE `CreatureID` = 46261 AND `GroupID` = 0 AND `ID` = 0 AND `Type` = 16;
