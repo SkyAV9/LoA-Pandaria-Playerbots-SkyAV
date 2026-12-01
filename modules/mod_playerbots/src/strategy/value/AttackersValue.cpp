@@ -103,6 +103,23 @@ GuidVector AttackersValue::Calculate()
             }
         }
     }
+    else
+    {
+        // Players are never on threat lists, so outside battlegrounds an enemy player who attacks the bot never showed up
+        // here: the combat engine's targets ("dps target") come from this list and the "pvp" strategy lives only on the
+        // non-combat engine, so a bot hit first by a player stood there. Add the players the bot is in PvP combat with
+        // (they hit it, or it hit them), within sight; IsValidTarget keeps PvP-prohibited areas and friendly players out.
+        for (auto const& [guid, combatRef] : bot->GetCombatManager().GetPvPCombatRefs())
+        {
+            Unit* other = combatRef->GetOther(bot);
+            if (other && other->IsPlayer() && other->IsAlive() && other->GetMapId() == bot->GetMapId() &&
+                bot->GetDistance2d(other) < sPlayerbotAIConfig->sightDistance && IsValidTarget(other, bot) &&
+                std::find(result.begin(), result.end(), other->GetGUID()) == result.end())
+            {
+                result.push_back(other->GetGUID());
+            }
+        }
+    }
 
     return result;
 }
