@@ -2,7 +2,7 @@
 setlocal
 set "MYSQLBIN=C:\Program Files\MySQL\MySQL Server 8.0\bin"
 set "SQL=%~dp0custom-fixes_apply.sql"
-echo Applying custom fixes D4, D6, D7, D9, D16-D25 to the world database...
+echo Applying custom fixes D4, D6, D7, D9, D16-D26 to the world database...
 echo (The database must be running; stop the world server first. The changes take effect when it starts.)
 echo.
 "%MYSQLBIN%\mysql.exe" --login-path=mopbackup -t world < "%SQL%"
