@@ -1,6 +1,6 @@
 Custom world database fixes for the MoP server (build 171e74a7 and later), from the issue tracker.
 
-Included: D4, D6, D7, D9, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D28, D29, D30
+Included: D4, D6, D7, D9, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D28, D29, D30, D31, D32, D33
   D4  Outland / Eastern Plaguelands world-PvP announcements (trinity_string 10001-10048 added)
   D6  Tidal Striders (Tanaris) wade instead of swimming
   D7  Premium Grimm Tobacco box (Stratholme, The Great Fras Siabi) can be opened
@@ -20,12 +20,15 @@ Included: D4, D6, D7, D9, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26,
   D28 Outland burrowers (Crust Bursters, Tunnelers, Bone Crawlers, Nethermine Bursters) come out of the ground to fight
   D29 Hellfire Peninsula: the Khorium Vein / Fel Iron Deposit node above The Legion Front sits on the slope
   D30 Hellfire Peninsula, Bloody Vengeance: Urtrak and his Unyielding escort appear only when the Battle Horn is blown
+  D31 Hellfire Peninsula, Zeth'Gor: the leftover Cursed Scarab Summoner by the cauldron removed (no more scarab packs)
+  D32 Hellfire Peninsula, The Demoniac Scryer: wave event and possession option work; 21 permanent scryer/wardling spawns removed
+  D33 Hellfire Peninsula, Honor the Fallen (Alliance): the ghosts appear on turn-in instead of standing at Honor Hold permanently
 
 How to use (same as the world updates):
   1. Control panel: stop everything, back up.
   2. Start MySQL only.
   3. Run "Apply Custom Fixes.bat" and wait for DONE.
-  4. Run "Check Custom Fixes.bat": all 19 lines must say APPLIED.
+  4. Run "Check Custom Fixes.bat": all 22 lines must say APPLIED.
   5. Start all servers.
 Retired 1 Dec, now in the project's own updates (2026_12_01_00 and _20): D8, D10, D11, D12, D13, D14.
 Undo: "Revert Custom Fixes.bat" (restores every row exactly as it was), then Check: all NOT APPLIED.
