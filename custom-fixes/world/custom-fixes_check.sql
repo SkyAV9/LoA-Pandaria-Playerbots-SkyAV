@@ -16,4 +16,5 @@ UNION ALL SELECT 'D25', IF((SELECT COUNT(*) FROM `creature` WHERE `id` = 21306) 
 UNION ALL SELECT 'D26', IF((SELECT COUNT(*) FROM `creature` WHERE `id` = 19460) = 0, 'APPLIED', 'NOT APPLIED'), 'Zeth''Gor permanent skeletons removed'
 UNION ALL SELECT 'D27', IF((SELECT COUNT(*) FROM `creature` WHERE `id` IN (20143, 20145)) = 0 AND (SELECT COUNT(*) FROM `smart_scripts` WHERE `entryorguid` = 20143 AND `source_type` = 0) = 3, 'APPLIED', 'NOT APPLIED'), 'Warp Rifts spawner summons 3 and leaves'
 UNION ALL SELECT 'D28', IF((SELECT COUNT(*) FROM `smart_scripts` WHERE `source_type` = 0 AND `entryorguid` IN (16844, 16857, 16968, 21380, 21849, 23285) AND `action_type` IN (90, 91) AND `action_param1` = 9) = 12, 'APPLIED', 'NOT APPLIED'), 'Outland burrowers emerge to fight'
-UNION ALL SELECT 'D29', IF((SELECT COUNT(*) FROM `gameobject` WHERE `guid` IN (38312, 76695) AND `position_z` BETWEEN 72.28 AND 72.29) = 2, 'APPLIED', 'NOT APPLIED'), 'Legion Front Khorium/Fel Iron node placed';
+UNION ALL SELECT 'D29', IF((SELECT COUNT(*) FROM `gameobject` WHERE `guid` IN (38312, 76695) AND `position_z` BETWEEN 72.28 AND 72.29) = 2, 'APPLIED', 'NOT APPLIED'), 'Legion Front Khorium/Fel Iron node placed'
+UNION ALL SELECT 'D30', IF((SELECT COUNT(*) FROM `creature` WHERE `id` IN (19862, 19864, 20137)) = 0, 'APPLIED', 'NOT APPLIED'), 'Urtrak appears only when the horn is blown';

@@ -162,4 +162,10 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 --     floating beside it. Both spawns of the node moved to AzerothCore's spot for it.
 UPDATE `gameobject` SET `position_x` = -594.649, `position_y` = 1784.18, `position_z` = 72.2885, `orientation` = 2.80997, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.986285, `rotation3` = 0.165053 WHERE `guid` IN (38312, 76695) AND `id` IN (181555, 181557);
 
+-- D30 Hellfire Peninsula, Bloody Vengeance: Urtrak, the Vengeful Unyielding Captain and three Footmen stood at the Unyielding siege tower
+--     all the time. They are meant to appear only when the Unyielding Battle Horn is blown (event script 12823 summons them for 3 minutes).
+--     The five permanent spawns are removed, as in AzerothCore.
+DELETE FROM `creature_addon` WHERE `guid` IN (318418, 318419, 318420, 318421, 318422);
+DELETE FROM `creature` WHERE `guid` IN (318418, 318419, 318420, 318421, 318422) AND `id` IN (19862, 19864, 20137);
+
 SELECT 'RESULT: custom fixes applied - run Check Custom Fixes.bat to confirm' AS ``;
