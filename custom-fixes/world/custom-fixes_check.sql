@@ -13,4 +13,5 @@ UNION ALL SELECT 'D22', IF((SELECT `ScriptName` FROM `creature_template` WHERE `
 UNION ALL SELECT 'D23', IF((SELECT `rotation0` FROM `gameobject` WHERE `guid` = 39494) <> 0, 'APPLIED', 'NOT APPLIED'), 'Hellfire Legion portals placed on slope'
 UNION ALL SELECT 'D24', IF(EXISTS(SELECT 1 FROM `gossip_menu_option` WHERE `MenuID` = 7967 AND `OptionID` = 1) AND EXISTS(SELECT 1 FROM `conditions` WHERE `SourceTypeOrReferenceId` = 15 AND `SourceGroup` = 7967 AND `SourceEntry` = 4 AND `ConditionTypeOrReference` = 28), 'APPLIED', 'NOT APPLIED'), 'Wing Commander Brack flights'
 UNION ALL SELECT 'D25', IF((SELECT COUNT(*) FROM `creature` WHERE `id` = 21306) = 0, 'APPLIED', 'NOT APPLIED'), 'Hellfire frozen Cursed Scarabs removed'
-UNION ALL SELECT 'D26', IF((SELECT COUNT(*) FROM `creature` WHERE `id` = 19460) = 0, 'APPLIED', 'NOT APPLIED'), 'Zeth''Gor permanent skeletons removed';
+UNION ALL SELECT 'D26', IF((SELECT COUNT(*) FROM `creature` WHERE `id` = 19460) = 0, 'APPLIED', 'NOT APPLIED'), 'Zeth''Gor permanent skeletons removed'
+UNION ALL SELECT 'D27', IF((SELECT COUNT(*) FROM `creature` WHERE `id` IN (20143, 20145)) = 0 AND (SELECT COUNT(*) FROM `smart_scripts` WHERE `entryorguid` = 20143 AND `source_type` = 0) = 3, 'APPLIED', 'NOT APPLIED'), 'Warp Rifts spawner summons 3 and leaves';
