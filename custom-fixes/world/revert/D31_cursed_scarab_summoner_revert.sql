@@ -1,0 +1,3 @@
+-- Undo D31: restores the rows as they were at build 171e74a7. Safe to run more than once.
+DELETE FROM `creature` WHERE `guid` = 318349;
+INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `phaseId`, `phaseGroup`, `modelid`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `spawntimesecs_max`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `npcflag2`, `unit_flags`, `unit_flags2`, `dynamicflags`, `ScriptName`, `walk_mode`, `VerifiedBuild`) VALUES (318349,21308,530,3483,3582,1,1,0,0,11686,0,-970.813,2172,17.1262,3.94445,300,0,0,0,296,0,0,0,0,0,0,0,'',0,0);
