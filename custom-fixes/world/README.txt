@@ -1,6 +1,6 @@
 Custom world database fixes for the MoP server (build 171e74a7 and later), from the issue tracker.
 
-Included: D4, D6, D7, D9, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D28
+Included: D4, D6, D7, D9, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D28, D29
   D4  Outland / Eastern Plaguelands world-PvP announcements (trinity_string 10001-10048 added)
   D6  Tidal Striders (Tanaris) wade instead of swimming
   D7  Premium Grimm Tobacco box (Stratholme, The Great Fras Siabi) can be opened
@@ -18,12 +18,13 @@ Included: D4, D6, D7, D9, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26,
   D26 Hellfire Peninsula: 20 permanent Bleeding Hollow Skeletons in Zeth'Gor removed (Necrolytes raise them)
   D27 The Warp Rifts: the Void Spawner lets out three Unstable Voidwalkers and leaves; permanent spawner and voidwalkers removed
   D28 Outland burrowers (Crust Bursters, Tunnelers, Bone Crawlers, Nethermine Bursters) come out of the ground to fight
+  D29 Hellfire Peninsula: the Khorium Vein / Fel Iron Deposit node above The Legion Front sits on the slope
 
 How to use (same as the world updates):
   1. Control panel: stop everything, back up.
   2. Start MySQL only.
   3. Run "Apply Custom Fixes.bat" and wait for DONE.
-  4. Run "Check Custom Fixes.bat": all 17 lines must say APPLIED.
+  4. Run "Check Custom Fixes.bat": all 18 lines must say APPLIED.
   5. Start all servers.
 Retired 1 Dec, now in the project's own updates (2026_12_01_00 and _20): D8, D10, D11, D12, D13, D14.
 Undo: "Revert Custom Fixes.bat" (restores every row exactly as it was), then Check: all NOT APPLIED.

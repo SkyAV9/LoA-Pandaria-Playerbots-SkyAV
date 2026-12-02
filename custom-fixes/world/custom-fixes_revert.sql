@@ -3606,4 +3606,8 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 -- Undo D28: restores the rows as they were at build 171e74a7. Safe to run more than once.
 DELETE FROM `smart_scripts` WHERE `source_type` = 0 AND (`entryorguid`, `id`) IN ((16844, 16), (16844, 17), (16857, 16), (16857, 17), (16968, 3), (16968, 4), (21380, 22), (21380, 23), (21849, 2), (21849, 3), (23285, 17), (23285, 18));
 
+-- Undo D29: restores the rows as they were at build 171e74a7. Safe to run more than once.
+UPDATE `gameobject` SET `position_x` = -592.731, `position_y` = 1783.85, `position_z` = 70.635, `orientation` = 3.15081, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.999989, `rotation3` = -0.00460878 WHERE `guid` = 38312 AND `id` = 181555;
+UPDATE `gameobject` SET `position_x` = -592.217, `position_y` = 1782.63, `position_z` = 72.6844, `orientation` = 3.15081, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.999989, `rotation3` = -0.00460878 WHERE `guid` = 76695 AND `id` = 181557;
+
 SELECT 'RESULT: custom fixes reverted - run Check Custom Fixes.bat to confirm' AS ``;

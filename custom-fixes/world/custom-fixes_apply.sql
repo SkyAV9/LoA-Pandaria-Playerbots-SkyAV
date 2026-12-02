@@ -158,4 +158,8 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 (23285, 0, 17, 0, 4, 0, 100, 0, 0, 0, 0, 0, 0, 91, 9, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Nethermine Burster - On Aggro - Emerge (remove stand state submerged)'),
 (23285, 0, 18, 0, 25, 0, 100, 0, 0, 0, 0, 0, 0, 90, 9, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Nethermine Burster - On Reset - Submerge (set stand state submerged)');
 
+-- D29 Hellfire Peninsula, The Legion Front: the Khorium Vein / Fel Iron Deposit node (pool 2844) above The Legion Front sits on the slope instead of
+--     floating beside it. Both spawns of the node moved to AzerothCore's spot for it.
+UPDATE `gameobject` SET `position_x` = -594.649, `position_y` = 1784.18, `position_z` = 72.2885, `orientation` = 2.80997, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.986285, `rotation3` = 0.165053 WHERE `guid` IN (38312, 76695) AND `id` IN (181555, 181557);
+
 SELECT 'RESULT: custom fixes applied - run Check Custom Fixes.bat to confirm' AS ``;
