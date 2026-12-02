@@ -118,4 +118,10 @@ DELETE FROM `conditions` WHERE `SourceTypeOrReferenceId` = 15 AND `SourceGroup` 
 INSERT INTO `conditions` (`SourceTypeOrReferenceId`, `SourceGroup`, `SourceEntry`, `SourceId`, `ElseGroup`, `ConditionTypeOrReference`, `ConditionTarget`, `ConditionValue1`, `ConditionValue2`, `ConditionValue3`, `NegativeCondition`, `ErrorType`, `ErrorTextId`, `ScriptName`, `Comment`) VALUES
 (15, 7967, 1, 0, 0, 9, 0, 10347, 0, 0, 0, 0, 0, '', 'Wing Commander Brack - Show option 1 if quest 10347 Return to the Abyssal Shelf is taken');
 
+-- D25 Hellfire Peninsula: 23 frozen Cursed Scarabs (21306) removed near the Bleeding Hollow cauldron. They are temporary summons that run at
+--     their summoner and despawn after a timer; a sniff saved every one it saw as a permanent spawn with a few yards of path. AzerothCore has none.
+DELETE FROM `waypoint_data` WHERE `id` IN (318354,318359,318360,318361,318362,318365,318369,318370,318371,318379,318380,318381,318383,318386,318387,318390,318392,318393,318398,318399,318400,318401,318405);
+DELETE FROM `creature_addon` WHERE `guid` IN (318354,318359,318360,318361,318362,318365,318369,318370,318371,318379,318380,318381,318383,318386,318387,318390,318392,318393,318398,318399,318400,318401,318405);
+DELETE FROM `creature` WHERE `guid` IN (318354,318359,318360,318361,318362,318365,318369,318370,318371,318379,318380,318381,318383,318386,318387,318390,318392,318393,318398,318399,318400,318401,318405);
+
 SELECT 'RESULT: custom fixes applied - run Check Custom Fixes.bat to confirm' AS ``;
