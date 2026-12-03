@@ -3694,14 +3694,12 @@ INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `p
 INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `phaseId`, `phaseGroup`, `modelid`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `spawntimesecs_max`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `npcflag2`, `unit_flags`, `unit_flags2`, `dynamicflags`, `ScriptName`, `walk_mode`, `VerifiedBuild`) VALUES (318467,19863,530,3483,3546,1,1,0,0,16502,0,-1189.03,2604.6,28.8694,5.61144,300,0,0,0,3989,0,0,0,0,0,0,0,'',0,0);
 
 -- Undo D34: restores the rows as they were at build 171e74a7. Safe to run more than once.
+UPDATE `creature_template` SET `AIName` = '', `ScriptName` = '', `flags_extra` = `flags_extra` & ~4194304 WHERE `entry` = 19862;
+DELETE FROM `creature_text` WHERE `CreatureID` IN (19862, 19864);
+DELETE FROM `smart_scripts` WHERE `source_type` = 0 AND (`entryorguid` = 19862 OR (`entryorguid` IN (19864, 20137) AND `id` > 0));
 DELETE FROM `event_scripts` WHERE `id` = 12823 AND `command` IN (0, 26);
-UPDATE `creature_template` SET `AIName` = '', `ScriptName` = '' WHERE `entry` = 19862;
-DELETE FROM `creature_text` WHERE `CreatureID` IN (19862, 19864) AND `GroupID` = 0;
-DELETE FROM `smart_scripts` WHERE `entryorguid` IN (19862, 19864, 20137) AND `source_type` = 0;
 INSERT INTO `event_scripts` (`id`, `delay`, `command`, `datalong`, `datalong2`, `dataint`, `x`, `y`, `z`, `o`) VALUES (12823,1,0,0,19862,2000000715,0,0,0,0);
 INSERT INTO `event_scripts` (`id`, `delay`, `command`, `datalong`, `datalong2`, `dataint`, `x`, `y`, `z`, `o`) VALUES (12823,3,26,0,19862,0,0,0,0,0);
 INSERT INTO `event_scripts` (`id`, `delay`, `command`, `datalong`, `datalong2`, `dataint`, `x`, `y`, `z`, `o`) VALUES (12823,7,0,0,19864,2000000716,0,0,0,0);
-INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `event_param5`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_param4`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES (19864,0,0,0,0,0,100,0,2000,4000,8000,12000,0,11,11976,0,0,0,0,0,2,0,0,0,0,0,0,0,0,'Vengeful Unyielding Captain - In Combat - Cast \'Strike\'');
-INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `event_param5`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_param4`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES (20137,0,0,0,0,0,100,0,2000,4000,8000,12000,0,11,11976,0,0,0,0,0,2,0,0,0,0,0,0,0,0,'Vengeful Unyielding Footman - In Combat - Cast \'Strike\'');
 
 SELECT 'RESULT: custom fixes reverted - run Check Custom Fixes.bat to confirm' AS ``;
