@@ -1,4 +1,4 @@
--- Kaledus levelling curve: XP needed per level, levels 58-89
+-- Slower levelling curve: XP needed per level, levels 58-89
 --   58-69: x1.9 of stock (Outland)   70-79: x2.2 (Northrend)   80-89: x1.5 (Cataclysm + Pandaria)   1-57: unchanged
 -- Table: world.player_xp_for_level (read by the worldserver at startup; restart to apply).
 -- APPLY. Only rows that still hold the stock value (or already the custom value) are changed, so a level the

@@ -27,4 +27,4 @@ Halaa was switched off on 13 Nov 2026 after it crashed the server, and switched 
 
 To restore after a fresh install: copy `playerbots.conf` into the server folder, and copy the auction house bot lines into `worldserver.conf`. When the project adds new options, compare with the `.changes.txt` files instead of copying whole files.
 
-The .bat files expect MySQL 8.0 in `C:\Program Files\MySQL\MySQL Server 8.0\bin` and the saved login `mopbackup`.
+The .bat launchers named above come with the zips handed out for each change; they are not kept in this repository.
